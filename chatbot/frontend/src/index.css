@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* typing dot animations */
+@keyframes bounceA {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.7; }
+  40% { transform: translateY(-6px); opacity: 1; }
+}
+@keyframes bounceB {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.7; }
+  40% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* custom utilities for slightly offset delays */
+.animate-bounceAnimation { animation: bounceA 1s infinite; }
+.animate-bounceAnimation200 { animation: bounceA 1s 0.12s infinite; }
+.animate-bounceAnimation300 { animation: bounceA 1s 0.22s infinite; }
+
+/* optional: slight transition for chat container when theme changes */
+:root { --ui-bg: #ffffff; --ui-border: #e6e6e6; }
+html.dark { --ui-bg: #07121a; --ui-border: #0f2a33; }
+
+/* subtle scroll shadow (you can tweak in tailwind later) */
+[data-scrolled="true"]::before {
+  content: "";
+  position: sticky;
+}
